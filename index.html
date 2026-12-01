@@ -58,8 +58,7 @@ textarea{min-height:90px;resize:vertical}
 .note{min-height:22px;font-size:14px;margin:12px 0 0;color:var(--gold)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-.show{position:relative;height:62vh;max-height:560px;border-radius:22px;overflow:hidden;background:var(--bg2);margin:14px 0;touch-action:pan-y;border:1px solid var(--line);box-shadow:0 14px 40px #0004}
-.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.3s ease}
+.show{position:relative;width:min(100%,calc(88vh * 2 / 3));aspect-ratio:2/3;border-radius:22px;overflow:hidden;background:var(--bg2);margin:14px auto;touch-action:pan-y;border:1px solid var(--line);box-shadow:0 14px 40px #0004}.slide{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity 1.3s ease}
 .slide.on{opacity:1;animation:kb 7s ease-out forwards}
 .ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold);font:italic 22px/1.4 "Playfair Display",Georgia,serif;background:linear-gradient(135deg,#c2453f,#7a1214)}
 .ph:nth-child(even){background:linear-gradient(135deg,#a82a3a,#d4584f)}
@@ -320,16 +319,16 @@ const INFO = {
   brideFather: "Võ Hữu Thuấn",       // tên cha cô dâu
   brideMother: "Huỳnh Thị Ánh",       // tên mẹ cô dâu
   brideAddress: "",      // địa chỉ nhà gái
-  ceremonyPlace: "Tư Gia", // nơi cử hành hôn lễ, ví dụ: { vi: "Tư gia", en: "the family home" }
+  ceremonyPlace: { vi: "Tư Gia", en: "the Family Home" }, // nơi cử hành hôn lễ, ví dụ: { vi: "Tư gia", en: "the family home" }
   ceremonyTime: "09:00",      // giờ làm lễ, ví dụ: "09:00"
   ceremonyDate: "11/07/2027",      // ngày làm lễ, ví dụ: "24/08/2030"
-  ceremonyLunar: "08 tháng 06 năm 2027 Âm lịch",     // ngày âm lịch của lễ, ví dụ: "10 tháng 07 năm Canh Tuất"
+  ceremonyLunar: { vi: "08 tháng 06 năm 2027 Âm lịch", en: "08/06/2027 Lunar calendar" },    // ngày âm lịch của lễ, ví dụ: "10 tháng 07 năm Canh Tuất"
   venue: "Capella Gallery Hall",             // tên nơi tổ chức tiệc, ví dụ: Diamond Palace
-  venueFloor: "Sảnh Mercier - Tầng 3",       // tên sảnh + tầng tổ chức tiệc
-  venueAddress: "24 đường 3 tháng 2, Hòa Hưng, TP.HCM",      // địa chỉ nơi tổ chức tiệc
+  venueFloor: { vi: "Sảnh Mercier - Tầng 3", en: "Mercier - 3rd Floor" },       // tên sảnh + tầng tổ chức tiệc
+  venueAddress: { vi: "24 đường Ba Tháng Hai, Hòa Hưng, TP.HCM", en: "24 Ba Thang Hai street, Hoa Hung district, Ho Chi Minh City"}, // địa chỉ nơi tổ chức tiệc
   partyDate: "11/07/2027",         // ngày tổ chức tiệc, ví dụ: "24/08/2030"
   partyTime: "12:00",         // giờ tiệc, ví dụ: "10:30"
-  partyLunar: "08 tháng 06 năm 2027 Âm lịch"         // ngày âm lịch của tiệc
+  partyLunar: { vi: "08 tháng 06 năm 2027 Âm lịch", en: "08/06/2027 Lunar calendar"}         // ngày âm lịch của tiệc
 };
 // ========================
 const $ = s => document.querySelector(s);
