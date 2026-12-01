@@ -17,7 +17,7 @@
 :root[data-theme="dark"]{--bg:#721316;--bg2:#520c0f}
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:300;line-height:1.6;padding-bottom:84px;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:300;line-height:1.6;padding-bottom:0;overflow-x:hidden}
 .send-flowers-regular {font-family: "Send Flowers", cursive;font-weight: 400;font-style: normal;}
 .italianno-regular {font-family: "Italianno", cursive;font-weight: 400;font-style: normal;}
 .locked{overflow:hidden;height:100vh}
@@ -155,7 +155,19 @@ footer{text-align:center;padding:26px 24px;color:var(--gold);font:italic 16px "P
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes ping{from{transform:scale(.9);opacity:.9}to{transform:scale(1.55);opacity:0}}
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hearts{display:none}}
+@media (prefers-reduced-motion: reduce){*:not(.hearts):not(.hearts *){animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.cover{position:relative;max-width:560px;min-height:100vh;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(30px + env(safe-area-inset-top,0px)) 20px 40px;background:linear-gradient(160deg,#b3262a,#6e1114) center/cover no-repeat;color:#fff3e6;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#0006,transparent 30%,transparent 50%,#4a0a0dd9)}
+.cover>*{position:relative}
+.std{align-self:flex-start;font:500 clamp(40px,12vw,60px)/1.1 "Italianno","Brush Script MT",cursive;color:#fff;text-shadow:0 2px 14px #0008}
+.cmid{margin-top:auto;margin-bottom:26px}
+.cnames{font:500 clamp(42px,13vw,68px)/1.05 "Italianno","Brush Script MT",cursive;color:#fff;text-shadow:0 2px 16px #0009}
+.cnames span{display:block}
+.cnames i{display:block;font-size:.6em;font-style:normal;color:var(--gold)}
+.scrollhint{font-size:26px;line-height:1;color:var(--gold);animation:nudge 1.8s ease-in-out infinite}
+#v-home.enter .std{animation:up 1.2s cubic-bezier(.2,.7,.2,1) .3s both}
+#v-home.enter .cnames{animation:up 1.2s cubic-bezier(.2,.7,.2,1) .6s both}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:1}}
 </style>
 </head>
 <body class="locked">
@@ -178,6 +190,13 @@ footer{text-align:center;padding:26px 24px;color:var(--gold);font:italic 16px "P
 
 <!-- TRANG THIỆP MỜI -->
 <div class="view on" id="v-home">
+  <header class="cover" id="cover">
+    <div class="std">Save The Date</div>
+      <div class="cmid">
+        <div class="cnames"><span data-i="groom">[Tên chú rể]</span><i>&amp;</i><span data-i="bride">[Tên cô dâu]</span></div>
+      </div>
+    <div class="scrollhint" aria-hidden="true">⌄</div>
+  </header>
   <section class="rv">
     <div class="par">
       <div><small>NHÀ TRAI</small>Ông: <b data-i="groomFather">[Tên cha chú rể]</b><br>Bà: <b data-i="groomMother">[Tên mẹ chú rể]</b><span data-i="groomAddress"></span></div>
@@ -276,17 +295,11 @@ footer{text-align:center;padding:26px 24px;color:var(--gold);font:italic 16px "P
 
 <div class="modal" id="lb" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh"><img class="lbimg" id="lbimg" alt=""><button type="button" class="x" id="lbx" aria-label="Đóng">×</button></div>
 
-<nav class="tabs">
-  <button type="button" data-v="home" class="on">Thiệp mời</button>
-  <button type="button" data-v="photos">Ảnh cưới</button>
-  <button type="button" data-v="wishes">Lời chúc</button>
-  <button type="button" data-v="gift">Mừng cưới</button>
-</nav>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 // ===== Chỉnh ở đây =====
 const CFG = {
+  coverPhoto: "",    // ảnh bìa đầu thiệp (để trống thì dùng ảnh cưới đầu tiên)
   photos: [],        // ảnh cưới (tối đa 15). Nếu đã điền apiUrl thì ảnh tự lấy từ thư mục Drive "Ảnh cưới"
   phone: "+84707550946",         // số điện thoại nhận tin nhắn lời chúc (chỉ dùng khi chưa có apiUrl)
   mapQuery: "CAPELLA GALLERY HALL",      // địa chỉ để mở Google Maps
@@ -434,6 +447,7 @@ async function loadAll() {
     if (d && Array.isArray(d.slides) && d.slides.length) {
       const u = d.slides.map(x => img(x.id, 1200)), k = u.join();
       if (k !== slideKey) { slideKey = k; setSlides(u); }
+        coverFromApi = img(d.slides[0].id, 1600); setCover();
     }
     loadErr = false;
   } catch (e) { loadErr = true; }
@@ -557,7 +571,13 @@ $("#pfile").onchange = async () => {
 };
 $("#lb").onclick = () => { $("#lb").hidden = true; document.body.style.overflow = ""; };
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lb").click(); });
-
+/* slide bìa: ảnh nền */
+let coverFromApi = "";
+function setCover() {
+  const u = CFG.coverPhoto || (CFG.photos && CFG.photos[0]) || coverFromApi;
+  $("#cover").style.backgroundImage = u ? 'url("' + u + '")' : "";
+}
+setCover();
 /* mã QR mở thẳng phần chia sẻ ảnh của trang này */
 try { if (location.protocol.startsWith("http")) new QRCode($("#dqr"), { text: location.origin + location.pathname + "#share", width: 150, height: 150, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
 $("#copy").onclick = async () => {
